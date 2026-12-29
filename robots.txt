@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jharkhandsahayakacharya.co.uk/sitemap.xml
