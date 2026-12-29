@@ -1,6 +1,6 @@
-// Notification permission + daily live mock test reminder (7-8 PM IST, device local time)
+// Notification permission + daily live mock test reminder (6-8 PM IST, device local time)
 (function () {
-  var LIVE_START_H = 19, LIVE_END_H = 20; // 7 PM - 8 PM daily
+  var LIVE_START_H = 18, LIVE_END_H = 20; // 7 PM - 8 PM daily
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -14,7 +14,7 @@
     b.id = 'notifBanner';
     b.innerHTML =
       '<div class="nb-text"><strong>🔔 सहायक आचार्य अपडेट पाएँ</strong>' +
-      '<span>परीक्षा तिथि, एडमिट कार्ड की खबर और रोज़ शाम 7 बजे फ्री लाइव मॉक टेस्ट का रिमाइंडर सीधे आपके फोन पर।</span></div>' +
+      '<span>परीक्षा तिथि, एडमिट कार्ड की खबर और रोज़ शाम 6 बजे फ्री लाइव मॉक टेस्ट का रिमाइंडर सीधे आपके फोन पर।</span></div>' +
       '<div class="nb-btns"><button id="nbAllow" type="button">Allow करें</button>' +
       '<button id="nbClose" type="button" aria-label="बंद करें">✕</button></div>';
     document.body.appendChild(b);
@@ -27,7 +27,7 @@
         b.remove();
         if (p === 'granted') {
           notify('✅ नोटिफिकेशन चालू हो गया',
-            'सहायक आचार्य अपडेट और रोज़ शाम 7 बजे फ्री लाइव मॉक टेस्ट का रिमाइंडर मिलेगा।');
+            'सहायक आचार्य अपडेट और रोज़ शाम 6 बजे फ्री लाइव मॉक टेस्ट का रिमाइंडर मिलेगा।');
           scheduleReminder();
         } else {
           localStorage.setItem('notifBannerClosed', '1');
@@ -45,7 +45,7 @@
           icon: 'og-image.png',
           badge: 'favicon.svg',
           tag: 'sahayak-acharya',
-          data: { url: 'index.html#live' }
+          data: { url: 'live-test.html' }
         });
       }).catch(function () { new Notification(title, { body: body }); });
     } else {
@@ -86,14 +86,14 @@
       var left = n.end - now;
       el.textContent = '🔴 LIVE चल रहा है — बचा समय ' +
         pad(Math.floor(left / 3600000)) + ':' + pad(Math.floor(left / 60000) % 60) + ':' + pad(Math.floor(left / 1000) % 60);
-      if (status) status.textContent = 'आज का लाइव मॉक टेस्ट अभी उपलब्ध है (शाम 7–8 बजे)';
+      if (status) status.textContent = 'आज का लाइव मॉक टेस्ट अभी उपलब्ध है (शाम 6–8 बजे)';
       if (btn) { btn.classList.remove('disabled'); btn.textContent = '🎯 लाइव मॉक टेस्ट अभी दें →'; }
     } else {
       var diff = n.start - now;
       el.textContent = 'अगला लाइव टेस्ट शुरू होने में ' +
         pad(Math.floor(diff / 3600000)) + ':' + pad(Math.floor(diff / 60000) % 60) + ':' + pad(Math.floor(diff / 1000) % 60);
-      if (status) status.textContent = 'रोज़ शाम 7:00–8:00 बजे फ्री लाइव मॉक टेस्ट';
-      if (btn) { btn.classList.add('disabled'); btn.textContent = '⏰ शाम 7 बजे शुरू होगा'; }
+      if (status) status.textContent = 'रोज़ शाम 6:00–8:00 बजे फ्री लाइव मॉक टेस्ट';
+      if (btn) { btn.classList.add('disabled'); btn.textContent = '⏰ शाम 6 बजे शुरू होगा'; }
     }
   }
 
