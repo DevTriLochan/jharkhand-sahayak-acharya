@@ -69,7 +69,7 @@
     r.innerHTML = '<div class="score">' + score + '/' + total + '</div>' +
       '<p><strong>' + pct + '%</strong> · ' + msg + '</p>' +
       '<p>हल किए: ' + attempted + ' प्रश्न · समय: ' + tm.textContent.replace('⏱ ', '') + '</p>' +
-      '<p>पूरी टेस्ट सीरीज़ (20 फुल मॉक + चैप्टर टेस्ट) के लिए <a href="index.html#pricing">यहाँ देखें</a> या WhatsApp करें।</p>';
+      '<p>और फ्री टेस्ट के लिए <a href="index.html#test-series">टेस्ट सीरीज़ देखें</a> या <a href="bhasha-test.html">भाषा टेस्ट दें</a>।</p>';
     r.scrollIntoView({ behavior: 'smooth' });
     document.getElementById('submitBtn').disabled = true;
   };
