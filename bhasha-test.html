@@ -334,7 +334,7 @@ document.querySelectorAll('.lang-btn').forEach(function(b){
 });
 document.getElementById('seriesGrid').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;started=true;
-  var n=(b.textContent.match(/\d+/)||[])[0]||'';
+  var n=[].indexOf.call(document.querySelectorAll('#seriesGrid button'),b)+1;
   go('#/test/'+curLang+(n?'/'+n:''));show('test');
 });
 function route(){
