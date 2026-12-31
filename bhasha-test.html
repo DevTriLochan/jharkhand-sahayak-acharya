@@ -288,5 +288,74 @@
 <button id="toTop" aria-label="ऊपर जाएँ">↑</button>
 <script src="main.js"></script>
 <script src="notify.js"></script>
+
+<!-- lang-router -->
+<style>
+.route-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.route-bar button{flex:1;min-width:110px;padding:12px 8px;border:2px solid var(--navy,#0a2a5e);background:#fff;color:var(--navy,#0a2a5e);border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer}
+.route-bar button.on{background:var(--navy,#0a2a5e);color:#fff}
+</style>
+<script>
+(function(){
+var wrap=document.querySelector('section.block .wrap');if(!wrap)return;
+var seriesArea=document.getElementById('seriesArea'),quizArea=document.getElementById('quizArea');
+if(!seriesArea||!quizArea)return;
+var sel=[],seen=false;
+[].slice.call(wrap.children).forEach(function(el){
+  if(el===seriesArea||el===quizArea){seen=true;return;}
+  if(!seen)sel.push(el);
+});
+var bar=document.createElement('div');bar.className='route-bar';
+bar.innerHTML='<button data-r="bhasha">🗣️ भाषा चुनें</button><button data-r="series">📚 Series चुनें</button><button data-r="test">📝 टेस्ट</button>';
+wrap.insertBefore(bar,wrap.firstChild);
+var back=document.createElement('p');back.style.margin='0 0 14px';
+back.innerHTML='<a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a> <a href="#/series" class="btn outline-dark">← Series सूची</a>';
+quizArea.parentNode.insertBefore(back,quizArea);
+var started=false,suppress=false,curLang=null;
+function show(v){
+  sel.forEach(function(e){e.style.display=v==='bhasha'?'':'none';});
+  seriesArea.style.display=v==='series'?'':'none';
+  if(v==='series')seriesArea.hidden=false;
+  quizArea.style.display=v==='test'?'':'none';
+  if(v==='test')quizArea.hidden=false;
+  back.style.display=v==='test'?'':'none';
+  [].forEach.call(bar.children,function(b){b.className=b.getAttribute('data-r')===v?'on':'';});
+  window.scrollTo(0,0);
+}
+function go(hash){if(location.hash!==hash){suppress=true;location.hash=hash;}}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  var r=b.getAttribute('data-r');
+  if(r==='test'&&!started){alert('पहले भाषा और Series चुनकर टेस्ट शुरू करें');return;}
+  if(r==='series'&&!curLang){alert('पहले भाषा चुनें');return;}
+  go('#/'+r+(r!=='bhasha'&&curLang?'/'+curLang:''));show(r);
+});
+document.querySelectorAll('.lang-btn').forEach(function(b){
+  b.addEventListener('click',function(){curLang=b.getAttribute('data-lang');go('#/series/'+curLang);show('series');});
+});
+document.getElementById('seriesGrid').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;started=true;
+  var n=(b.textContent.match(/\d+/)||[])[0]||'';
+  go('#/test/'+curLang+(n?'/'+n:''));show('test');
+});
+function route(){
+  var p=(location.hash||'#/bhasha').replace(/^#\//,'').split('/');
+  var v=p[0]||'bhasha';
+  if((v==='series'||v==='test')&&p[1]&&p[1]!==curLang){
+    var btn=document.querySelector('.lang-btn[data-lang="'+p[1]+'"]');
+    if(btn){curLang=p[1];btn.click();}
+  }
+  if(v==='test'&&p[2]&&!started){
+    var btns=document.querySelectorAll('#seriesGrid button');
+    var t=btns[(+p[2])-1];if(t){started=true;t.click();}
+  }
+  if(['bhasha','series','test'].indexOf(v)<0)v='bhasha';
+  if(v==='test'&&!started)v=curLang?'series':'bhasha';
+  if(v==='series'&&!curLang)v='bhasha';
+  show(v);
+}
+window.addEventListener('hashchange',function(){if(suppress){suppress=false;return;}route();});
+route();
+})();
+</script>
 </body>
 </html>
